@@ -31,13 +31,11 @@ M.open = function()
     local current_id = state.timer_id
 
     state.timer:stop()
-    state.timer:start(state.config.timeout * 1000, 0, function()
-      vim.schedule(function()
-        if state.timer_id ~= current_id then return end
-        state.timer_id = 0
-        utils.clear_and_close()
-      end)
-    end)
+    state.timer:start(state.config.timeout * 1000, 0, vim.schedule_wrap(function ()
+      if state.timer_id ~= current_id then return end
+      state.timer_id = 0
+      utils.clear_and_close()
+    end))
   end)
 
   api.nvim_set_hl(0, "SkInactive", { default = true, link = "Visual" })
