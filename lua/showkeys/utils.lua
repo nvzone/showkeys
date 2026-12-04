@@ -47,6 +47,10 @@ M.gen_winconfig = function()
 end
 
 local update_win_w = function()
+  if not state.win then
+    return
+  end
+
   local keyslen = #state.keys
   state.w = keyslen + 1 + (2 * keyslen) -- 2 spaces around each key
 
@@ -80,10 +84,12 @@ end
 
 M.clear_and_close = function()
   state.keys = {}
-  M.redraw()
-  local tmp = state.win
-  state.win = nil
-  api.nvim_win_close(tmp, true)
+  if state.win then
+    M.redraw()
+    local tmp = state.win
+    state.win = nil
+    api.nvim_win_close(tmp, true)
+  end
 end
 
 M.parse_key = function(char)
